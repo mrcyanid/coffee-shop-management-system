@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-coffee"></i> Coffee Shop Manager</h1>
+            <nav>
+                <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="nav-btn" data-tab="pos">Point of Sale</button>
+                <button class="nav-btn" data-tab="orders">Orders</button>
+                <button class="nav-btn" data-tab="inventory">Inventory</button>
+                <button class="nav-btn" data-tab="products">Products</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Today's Revenue</h3>
+                        <p id="today-revenue">$0.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <h3>Total Orders</h3>
+                        <p id="total-orders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Pending Orders</h3>
+                        <p id="pending-orders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h3>Products</h3>
+                        <p id="total-products">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Point of Sale Tab -->
+            <div id="pos" class="tab-content">
+                <h2>Point of Sale</h2>
+                <div class="pos-container">
+                    <div class="products-section">
+                        <h3>Menu</h3>
+                        <div class="category-filter">
+                            <button class="category-btn active" data-category="all">All</button>
+                            <button class="category-btn" data-category="Coffee">Coffee</button>
+                            <button class="category-btn" data-category="Food">Food</button>
+                        </div>
+                        <div id="products-list" class="products-list">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="order-section">
+                        <h3>Current Order</h3>
+                        <div class="order-form">
+                            <input type="text" id="customer-name" placeholder="Customer Name" value="Walk-in Customer">
+                            <input type="number" id="table-number" placeholder="Table Number (optional)">
+                        </div>
+                        <div id="order-items" class="order-items">
+                            <div class="empty-order">No items added yet</div>
+                        </div>
+                        <div class="order-total">
+                            <h4>Total: $<span id="order-total-amount">0.00</span></h4>
+                        </div>
+                        <button id="place-order" class="btn-primary">
+                            <i class="fas fa-check"></i> Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content">
+                <h2>Orders Management</h2>
+                <div class="orders-controls">
+                    <button id="refresh-orders" class="btn-secondary">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Inventory Tab -->
+            <div id="inventory" class="tab-content">
+                <h2>Inventory Management</h2>
+                <div class="inventory-controls">
+                    <button id="refresh-inventory" class="btn-secondary">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="inventory-list" id="inventory-list">
+                    <!-- Inventory items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products" class="tab-content">
+                <h2>Product Management</h2>
+                <div class="products-controls">
+                    <button id="add-product-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                    <button id="refresh-products" class="btn-secondary">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="products-management" id="products-management">
+                    <!-- Products management will be here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Product</h3>
+            <form id="product-form">
+                <input type="text" id="product-name" placeholder="Product Name" required>
+                <input type="text" id="product-category" placeholder="Category (e.g., Coffee, Food)" required>
+                <input type="number" id="product-price" placeholder="Price" step="0.01" required>
+                <input type="number" id="product-cost" placeholder="Cost" step="0.01" required>
+                <input type="number" id="product-stock" placeholder="Stock Quantity" required>
+                <button type="submit" class="btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="inventory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Update Inventory</h3>
+            <form id="inventory-form">
+                <input type="number" id="adjust-quantity" placeholder="Quantity" required>
+                <select id="adjust-action">
+                    <option value="add">Add Stock</option>
+                    <option value="remove">Remove Stock</option>
+                </select>
+                <input type="text" id="adjust-reason" placeholder="Reason for adjustment">
+                <button type="submit" class="btn-primary">Update Inventory</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
