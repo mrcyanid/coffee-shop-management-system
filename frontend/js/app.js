@@ -2,7 +2,7 @@
 console.log("☕ Coffee Shop System Initializing...");
 
 // API configuration
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'https://coffee-shop-management-system-bhva.onrender.com';
 
 // Global state
 let currentOrder = {
